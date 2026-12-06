@@ -21,7 +21,10 @@ import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { type ChartConfig, ChartContainer, ChartTooltip, ChartTooltipContent } from "@/components/ui/chart";
 import { Progress } from "@/components/ui/progress";
+import { t } from "@/i18n";
 import { api } from "@/lib/api";
+import { formatTokens } from "@/lib/format";
+import { setVisibleInterval } from "@/lib/polling";
 import type {
   Activity,
   Agent,
@@ -39,10 +42,7 @@ import type {
   TrafficExchange,
   UsageStats,
 } from "@/lib/types";
-import { formatTokens } from "@/lib/format";
 import { cn } from "@/lib/utils";
-import { t } from "@/i18n";
-import { setVisibleInterval } from "@/lib/polling";
 import { useActiveCompany } from "@/stores/company/company-store";
 
 // ── chart constants ───────────────────────────────────────────────────────────
@@ -759,7 +759,10 @@ export default function DashboardPage() {
                 <div className="flex items-center justify-between rounded-lg border bg-muted/40 px-3 py-2 text-xs">
                   <span className="text-muted-foreground">{t("Cache hit rate")}</span>
                   <span
-                    className={cn("font-semibold tabular-nums", hitPct > 50 ? "text-emerald-700 dark:text-emerald-400" : "text-amber-700 dark:text-amber-400")}
+                    className={cn(
+                      "font-semibold tabular-nums",
+                      hitPct > 50 ? "text-emerald-700 dark:text-emerald-400" : "text-amber-700 dark:text-amber-400",
+                    )}
                   >
                     {hitPct}%
                   </span>
@@ -1182,7 +1185,9 @@ export default function DashboardPage() {
               </div>
               {settings && !settings.traffic_capture && (
                 <p className="mt-1.5 text-[10px] leading-relaxed text-amber-500">
-                  {t("Traffic capture is off: findings stay recorded, but captured HTTP traffic is required for provable findings.")}{" "}
+                  {t(
+                    "Traffic capture is off: findings stay recorded, but captured HTTP traffic is required for provable findings.",
+                  )}{" "}
                   <Link href="/system/settings" className="underline">
                     {t("Enable in settings")}
                   </Link>

@@ -480,7 +480,7 @@ export class Brain {
     this.time += d;
     if (this.alpha > 0.004) {
       this.layout();
-      this.alpha *= Math.pow(0.35, d);
+      this.alpha *= 0.35 ** d;
     }
     const decay = Math.exp(-d * 1.4);
     const heatDecay = Math.exp(-d * 2.2);
